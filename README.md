@@ -1,82 +1,47 @@
 # Vade Retro Companion
 
-MVP Expo pour gerer un ou plusieurs personnages `Vade Retro` sur Android et sur le web.
+Application Flutter pour téléphones et tablettes Android. Les fiches, illustrations et règles sont disponibles hors ligne. Seules la recherche et l’installation de mises à jour nécessitent Internet.
 
-## Fonctionnalites du MVP
+## Développement
 
-- selection de plusieurs personnages
-- suivi rapide des `PV`, `PSY` et de l'`Armure`
-- positions de combat `Focus`, `Combat`, `Defensif`
-- cout des dons recalcule automatiquement selon la posture
-- affichage des stats, competences, equipements et inventaire
+Utiliser Flutter 3.50.4, le SDK Android et un émulateur ou un appareil Android. Depuis la racine du dépôt, lancer les commandes suivantes.
 
-## Lancement
-
-```bash
-npm install
-npm run start
+```sh
+flutter pub get
+flutter devices
+flutter run
 ```
 
-Puis :
+Sur ce poste Windows, si Flutter est absent du PATH, exécuter au préalable dans PowerShell `$env:Path = (Resolve-Path .\flutter-sdk\bin).Path + ";" + $env:Path`. Le SDK local est ignoré par Git.
 
-- `a` dans Expo pour Android
-- `w` dans Expo pour le web
+Le mode debug conserve l’identifiant de test `fr.vaderetro.companion_preview`. La version distribuée utilise `com.vaderetro.companion`. Les deux installations ont des données séparées. Pour transférer une fiche entre elles, utiliser une archive ZIP depuis **Données et sauvegardes**.
 
-## APK Android autonome
+## Données
 
-Pour generer un APK qui fonctionne sans Metro :
+Les contenus intégrés se trouvent dans `assets/content.json` et les dossiers d’images déclarés dans `pubspec.yaml`. Les fiches modifiées sont conservées dans SQLite. Les médias importés restent dans le stockage privé de l’application.
 
-```bash
-npm run android:release
+Avant une première mise à niveau, conserver un export ZIP. Lors de la création de la base Flutter, l’application lit l’ancienne base Android RKStorage si elle existe et copie les illustrations disponibles. Les originaux restent en place. Sélectionner à nouveau le dossier de synchronisation si nécessaire.
+
+## Validation
+
+```sh
+dart run tool/version_check.dart
+flutter analyze
+flutter test
+flutter build apk --debug
+flutter build apk --release
 ```
 
-Cette commande necessite un JDK 17 configure dans `JAVA_HOME`.
+Les APK se trouvent dans `build/app/outputs/flutter-apk/`. Pour tester un manifeste spécifique, utiliser `flutter run --dart-define=FLUTTER_UPDATE_MANIFEST=https://exemple.org/app-update.json`.
 
-L'APK est produit dans `android/app/build/outputs/apk/release/`. Un APK `debug`
-attend Metro et affiche une erreur `Unable to load script` s'il est lance seul.
+## Publication
 
-La configuration Expo dynamique se trouve dans `app.config.js`. La version publique est
-centralisée par la commande de release : ne modifier manuellement aucune version dans
-`package.json`, `package-lock.json`, Expo ou Gradle.
+La ligne version de `pubspec.yaml` porte la version publique et le code Android. Le calcul conserve deux chiffres réservés en fin de code et suit la formule `majeur × 100000000 + mineur × 100000 + correctif × 100`.
 
-Pour vérifier Expo, Gradle et le changelog :
+1. Renseigner au moins une puce dans la section Unreleased de CHANGELOG.md. Le reste du dépôt doit être propre.
+2. Exécuter `dart run tool/release.dart patch` avec au choix `patch`, `minor`, `major` ou une version stable supérieure. La commande contrôle le projet, crée un commit et un tag annoté locaux.
+3. Après vérification, `git push --follow-tags` publie le tag.
 
-```bash
-npm run version:check
-```
+Les pull requests et les push sur main ou master lancent la CI. Un tag conforme à la version déclenche la publication GitHub de l’APK et des notes du changelog. GitHub Pages doit utiliser GitHub Actions comme source. Pages distribue uniquement [app-update.json](https://miracli99.github.io/vade/app-update.json). Le manifeste v2 fournit cinq points au maximum et conserve le champ notes des clients v1.
 
-## Publier une version
-
-Documenter d'abord les changements dans la section `Unreleased` de `CHANGELOG.md`.
-Il n'est pas nécessaire de commiter cette modification séparément. Modifier ensuite
-la version à un seul endroit, dans la commande de préparation :
-
-```bash
-npm run release -- minor
-```
-
-La commande accepte `patch`, `minor`, `major` ou une version exacte comme `0.3.0`.
-Elle synchronise automatiquement `package.json`, `package-lock.json`, le changelog,
-Expo et le `versionCode` Android. Elle vérifie le projet, crée le commit et le tag
-`vX.Y.Z`, mais ne pousse rien. Après inspection, publier avec :
-
-```bash
-git push --follow-tags
-```
-
-Les push ordinaires exécutent uniquement la CI. Seul un tag `vX.Y.Z` crée une GitHub
-Release, publie l'APK et met à jour le manifest de téléchargement.
-
-## Structure
-
-- `App.tsx` : point d'entree Expo
-- `src/screens/CharacterSheetScreen.tsx` : ecran principal
-- `src/types/game.ts` : modele de donnees `Vade Retro`
-- `src/data/sampleCharacters.ts` : donnees d'exemple
-
-## Suite logique
-
-- persistance locale des personnages
-- creation / edition d'un personnage
-- fiche de combat complete avec jets, effets temporaires et historique
-- export / import ZIP autonome (`character.json` + images), avec import des anciens JSON
+**Signature Android** — La clé historique du dépôt est publique. Elle assure la continuité avec les APK précédents et ne constitue pas un secret de production. Une autre clé peut être configurée via VADE_UPLOAD_STORE_FILE, VADE_UPLOAD_STORE_PASSWORD, VADE_UPLOAD_KEY_ALIAS et VADE_UPLOAD_KEY_PASSWORD. Un changement de certificat nécessite un plan de migration Android.

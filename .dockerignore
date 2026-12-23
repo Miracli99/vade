@@ -1,7 +1,0 @@
-node_modules
-.expo
-dist
-android
-.git
-.gitignore
-npm-debug.log

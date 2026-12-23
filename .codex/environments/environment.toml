@@ -8,4 +8,4 @@ script = ""
 [[actions]]
 name = "Exécuter"
 icon = "run"
-command = "npm run start"
+command = "flutter run"

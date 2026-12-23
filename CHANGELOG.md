@@ -6,9 +6,19 @@ Les changements importants de Vade Retro Companion sont documentés ici.
 
 ### Nouveautés
 
+- Au premier lancement, l’application reprend les fiches et les images de l’ancienne version Android. Avant la mise à jour, exportez une sauvegarde ZIP et gardez l’application installée.
+- Application Android Flutter avec reprise du dernier personnage joué, sept modèles de création et éditeur par section.
+- Accès direct aux dégâts, soins, boucliers, postures et dons depuis la fiche de jeu.
+- Bibliothèque hors ligne, import d’images et consultation des usages avant suppression.
+- Import des anciennes fiches JSON et ZIP, export ZIP et sauvegarde facultative dans un dossier Android.
+
 ### Améliorations
 
+- Sur tablette, l’accueil et la fiche Flutter utilisent deux colonnes avec une navigation en bas. Les commandes de combat restent accessibles pendant la consultation de l’inventaire.
+
 ### Corrections
+
+- La confirmation de synchronisation reste accessible après la sélection du dossier Android.
 
 - Ouverture de l’installateur Android pour les mises à jour APK à la place du menu de partage, avec possibilité de réessayer après avoir autorisé l’installation.
 

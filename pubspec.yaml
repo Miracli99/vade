@@ -1,0 +1,47 @@
+name: vade_retro
+description: "Vade Retro Companion Android"
+version: 0.2.13+201300
+publish_to: 'none'
+
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sqflite: ^2.4.2
+  material_ui: ^1.1.0
+  archive: ^4.8.0
+  crypto: ^3.0.8
+  file_picker: ^13.6.3
+  path_provider: ^2.1.7
+  uuid: ^4.7.0
+  flutter_image_compress: ^2.5.1
+  saf_util: ^3.3.0
+  saf_stream: ^4.1.0
+  url_launcher: ^6.3.3
+  open_filex: ^5.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.4.8
+
+flutter:
+  assets:
+    - pubspec.yaml
+    - assets/content.json
+    - assets/characters/
+    - assets/equipment/
+    - assets/history/
+    - assets/inventory/
+    - assets/spells/
+    - assets/themes/
+    - assets/themes/card/
+    - assets/thumbnails/characters/
+    - assets/thumbnails/equipment/
+    - assets/thumbnails/inventory/
+    - assets/thumbnails/spells/
+  uses-material-design: true
