@@ -6,6 +6,14 @@ Les changements importants de Vade Retro Companion sont documentés ici.
 
 ### Nouveautés
 
+### Améliorations
+
+### Corrections
+
+## [0.2.14] - 2026-12-23
+
+### Nouveautés
+
 - Au premier lancement, l’application reprend les fiches et les images de l’ancienne version Android. Avant la mise à jour, exportez une sauvegarde ZIP et gardez l’application installée.
 - Application Android Flutter avec reprise du dernier personnage joué, sept modèles de création et éditeur par section.
 - Accès direct aux dégâts, soins, boucliers, postures et dons depuis la fiche de jeu.
